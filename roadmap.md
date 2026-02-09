@@ -142,6 +142,7 @@ HTML/CSSは「書いてみたけど思った通りにならない」の連続。
 
 | カテゴリ | 具体的な内容 |
 |----------|-------------|
+| 開発環境の準備 | Live Server拡張機能、ローカルサーバーでの開発、file://とhttp://の違い |
 | 基本構文 | 変数（let/const）、データ型、条件分岐、ループ、関数 |
 | 配列・オブジェクト | map/filter/find/reduce、スプレッド構文、分割代入 |
 | DOM操作 | querySelector、addEventListener、要素の追加・削除 |
