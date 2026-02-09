@@ -449,9 +449,9 @@ const fetchData = async () => {
 ### 6.2 基本的な使い方
 
 ```javascript
-const fetchWeather = async () => {
+const fetchUsers = async () => {
   try {
-    const response = await fetch("https://api.example.com/weather?city=tokyo");
+    const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
     const data = await response.json(); // JSONをJavaScriptオブジェクトに変換
     console.log(data);
   } catch (error) {
@@ -459,8 +459,10 @@ const fetchWeather = async () => {
   }
 };
 
-fetchWeather();
+fetchUsers();
 ```
+
+> このURL（`https://jsonplaceholder.typicode.com/...`）は、練習用に無料で公開されているテスト用API。実際にアクセスするとJSONデータが返ってくる。
 
 パターンとして覚えるべき流れ：
 ```
