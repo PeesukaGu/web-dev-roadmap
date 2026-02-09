@@ -95,7 +95,7 @@ const express = require("express");
 const express = require("express");
 const app = express();
 
-app.use(express.json()); // JSONリクエストを受け取れるようにする
+app.use(express.json()); // フロントから送られてくるJSON形式のデータを読み取れるようにする設定。これがないと req.body が空になる
 
 app.get("/", (req, res) => {
   res.json({ message: "Hello, API!" });
@@ -162,7 +162,7 @@ app.delete("/api/todos/:id", (req, res) => {
 // 全リクエストのログを出すミドルウェア
 app.use((req, res, next) => {
   console.log(`${req.method} ${req.url}`);
-  next(); // 次の処理に進む
+  next(); // 次の処理に進む。next() を呼ばないとリクエストがここで止まり、レスポンスが返らなくなる
 });
 ```
 
@@ -205,7 +205,7 @@ PUT    /api/todos/:id      → 更新
 DELETE /api/todos/:id      → 削除
 ```
 
-URLは「名詞」（todos）で表し、動作は「HTTPメソッド」（GET/POST/PUT/DELETE）で表す。`/api/deleteTodo` のようにURLに動詞を入れるのはNG。
+URLは「名詞」（todos）で表し、動作は「HTTPメソッド」（GET/POST/PUT/DELETE）で表す。`/api/deleteTodo` のようにURLに動詞を入れるのはNG。メソッドで動作を区別すれば、URLがシンプルで統一的になり、チーム内で「このURLは何をする？」が迷わなくなる。
 
 ---
 
@@ -272,10 +272,13 @@ SQLを直接書かずに、JavaScriptのコードでデータベースを操作�
 ### 6.2 Prismaのセットアップ
 
 ```bash
-npm install prisma --save-dev
-npm install @prisma/client
-npx prisma init --datasource-provider sqlite
+npm install prisma --save-dev    # prismaパッケージを開発用にインストール
+npm install @prisma/client       # コードからDBを操作するためのクライアント
+npx prisma init --datasource-provider sqlite  # Prismaの初期設定（SQLiteを使う）
 ```
+
+> **💡 `npx` とは？**
+> `npm` が「パッケージをインストールする」コマンドなのに対し、`npx` は「パッケージに含まれるコマンドを実行する」ためのもの。`npx prisma init` は「インストールしたprismaパッケージの init コマンドを実行する」という意味。
 
 ### 6.3 スキーマ定義
 
@@ -300,8 +303,11 @@ model Todo {
 ```
 
 ```bash
-npx prisma migrate dev --name init  # DBにテーブルを作成
+npx prisma migrate dev --name init  # スキーマの定義をもとにDBにテーブルを実際に作成する
 ```
+
+> **💡 マイグレーションとは？**
+> 「スキーマ（設計図）の変更をDBに反映する」操作のこと。テーブルの追加やカラムの変更など、DBの構造を更新する時に使う。`--name init` はこのマイグレーションにつける名前（「初回作成」の意味で init としている）。
 
 ### 6.4 CRUD操作
 
@@ -352,7 +358,7 @@ SQLを書かなくてもJavaScriptのメソッドでDB操作できる。
 
 | 方式 | 仕組み | 特徴 |
 |------|--------|------|
-| セッション | サーバーがユーザー情報を記憶。クッキーにIDを保存 | 古典的で枯れた仕組み |
+| セッション | サーバーがユーザー情報を記憶。クッキー（ブラウザに小さなデータを保存する仕組み）にIDを保存 | 古典的で枯れた仕組み |
 | JWT | トークン（暗号化された文字列）をクライアントが保持 | サーバーが状態を持たなくて済む |
 
 実際にどちらを使うかはプロジェクト次第。Phase 6以降で必要に応じて深掘りする。
@@ -516,7 +522,7 @@ Phase 4で作ったTodoアプリ（React）と、演習1で作ったAPI（Expres
 - 追加・削除・更新がDB経由で永続化される
 - ローディング表示・エラー表示を入れる
 
-**ポイント：** CORSエラーが出たら `cors` パッケージをインストールして設定する。
+**ポイント：** CORSエラーが出たら `cors` パッケージをインストールして設定する。CORS（Cross-Origin Resource Sharing）はブラウザのセキュリティ機能で、フロント（例: `localhost:5173`）とバックエンド（例: `localhost:3000`）が別のポート（=別のオリジン）で動いていると、デフォルトで通信がブロックされる。`cors` パッケージでこれを許可する。
 
 ```bash
 npm install cors
