@@ -31,8 +31,8 @@ Phase 1まではHTMLファイルをブラウザで直接開く（ダブルクリ
 
 | やりたいこと | なぜ環境が必要か |
 |---|---|
-| JavaScriptのファイル分割（`import/export`） | `file://` プロトコルではES Modulesが動かない |
-| 外部APIからデータ取得（`fetch`） | `file://` だとCORSエラーになることがある |
+| JavaScriptのファイル分割（`import/export`） | `file://` プロトコルではセキュリティ上の制限でES Modulesが動かない |
+| 外部APIからデータ取得（`fetch`） | `file://` だとCORS（クロスオリジン）エラーになることがある。CORSとは「異なるサーバー間のデータのやり取りを制限する」ブラウザのセキュリティ機能 |
 | React開発（Phase 4） | Node.jsとnpmが必須 |
 | チーム開発（Phase 6） | Gitが必須 |
 | ターミナルからのツール実行 | コマンドライン操作が前提 |
@@ -137,7 +137,7 @@ GUIでマウスを使ってやっていたことを、コマンド（文字）�
 | `pwd` | 今いる場所を表示 | `pwd` → `/home/tanaka` |
 | `ls` | ファイル一覧を表示 | `ls` |
 | `cd` | フォルダを移動 | `cd Documents` |
-| `mkdir` | フォルダを作成 | `mkdir web-study` |
+| `mkdir` | フォルダを作成（`-p` で深い階層も一気に作れる） | `mkdir web-study` / `mkdir -p a/b/c` |
 | `touch` | 空のファイルを作成 | `touch index.html` |
 | `rm` | ファイルを削除 | `rm memo.txt` |
 | `cp` | ファイルをコピー | `cp index.html backup.html` |
@@ -218,6 +218,8 @@ Node.jsのバージョンを管理する **nvm** (Node Version Manager) を使�
 # nvmをインストール
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
 ```
+
+> このコマンドの意味：`curl` でインターネットからインストール用のスクリプト（手順書）をダウンロードし、`| bash`（パイプ）で直接実行している。`|` は「前のコマンドの出力を次のコマンドに渡す」記号。
 
 インストール後、**ターミナルを一度閉じて開き直す**（重要）。
 
@@ -359,6 +361,13 @@ VS Codeに **Live Server** という拡張機能を入れる。
 ```bash
 sudo apt update && sudo apt install -y git
 ```
+
+このコマンドの意味を分解すると：
+- `sudo` = 管理者権限で実行する（後述）
+- `apt update` = インストール可能なソフトの一覧を最新に更新する
+- `&&` = 「前のコマンドが成功したら次も実行する」という繋ぎ
+- `apt install git` = gitをインストールする
+- `-y` = 途中の「インストールしますか？(Y/n)」の確認を自動で「はい」にする
 
 > **💡 `sudo` とは？**
 > `sudo`（スードゥ）は「管理者権限でコマンドを実行する」という意味。ソフトウェアのインストールなど、システムに影響する操作は管理者権限が必要。実行するとパスワードの入力を求められる（WSL初回セットアップ時に設定したパスワード）。パスワードは入力しても画面に表示されないが、ちゃんと入力されている。

@@ -51,6 +51,8 @@ HTMLが「構造」、CSSが「見た目」だったのに対して、JavaScript
 <script src="script.js"></script>
 ```
 
+`<script>` を `</body>` の直前に書くのは、HTMLの読み込みが先に終わってからJavaScriptを実行するため。先頭に書くと、HTMLの要素がまだ表示されていないのにJavaScriptが動いてエラーになることがある。
+
 ```javascript
 // script.js
 console.log("Hello, JavaScript!");
@@ -148,6 +150,8 @@ if (score >= 80) {
 
 ```javascript
 // for文
+// (初期値; 続ける条件; 毎回の変化) と読む
+// i++ は「iを1増やす」の省略形（i = i + 1 と同じ）
 for (let i = 0; i < 5; i++) {
   console.log(i); // 0, 1, 2, 3, 4
 }
@@ -183,7 +187,7 @@ const greet = (name) => {
   return `こんにちは、${name}さん！`;
 };
 
-// 1行で書ける場合はさらに省略可能
+// 処理が1つの式だけなら {} と return を省略できる
 const greet = (name) => `こんにちは、${name}さん！`;
 ```
 
@@ -297,6 +301,7 @@ const user = {
   age: 25,
   hobbies: ["読書", "映画"],
   greet() {
+    // this = この関数が属しているオブジェクト（ここでは user）を指す
     return `こんにちは、${this.name}です`;
   },
 };
@@ -452,7 +457,7 @@ const fetchData = async () => {
 const fetchUsers = async () => {
   try {
     const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
-    const data = await response.json(); // JSONをJavaScriptオブジェクトに変換
+    const data = await response.json(); // サーバーから返ってきたJSON（テキスト形式）をJavaScriptのオブジェクトに変換する
     console.log(data);
   } catch (error) {
     console.log("データの取得に失敗:", error);
@@ -518,7 +523,7 @@ console.log(add(2, 3));      // 5
 console.log(multiply(2, 3)); // 6
 ```
 
-HTMLで使う時は `type="module"` をつける。
+HTMLで使う時は `type="module"` をつける。これがないとブラウザが `import/export` を理解できない。
 ```html
 <script type="module" src="main.js"></script>
 ```

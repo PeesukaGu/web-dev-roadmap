@@ -80,17 +80,24 @@ npm install
 npm run dev
 ```
 
+このコマンドの意味：
+- `npm create vite@latest` = Vite（ヴィート）というビルドツールの最新版でプロジェクトを作成
+- `my-react-app` = プロジェクト名（好きな名前でOK）
+- `-- --template react` = 「Reactのテンプレートを使う」というオプション
+- `npm install` = プロジェクトに必要なパッケージを一括インストール
+- `npm run dev` = 開発サーバーを起動
+
 ブラウザで `http://localhost:5173` を開いて、Reactのデモページが表示されたらOK。
 
 ### 2.4 プロジェクトの構成
 
 ```
 my-react-app/
-├── node_modules/    ← npm installで入るパッケージ群。触らない
+├── node_modules/    ← npm installで入るパッケージ群。自動管理されるフォルダなので手動で変更しない
 ├── public/          ← 静的ファイル（画像など）
 ├── src/             ← ★ここが主戦場
 │   ├── App.jsx      ← メインのコンポーネント
-│   ├── main.jsx     ← エントリーポイント（起動地点）
+│   ├── main.jsx     ← エントリーポイント（アプリが最初に実行される起点ファイル）
 │   └── App.css      ← スタイル
 ├── index.html
 ├── package.json     ← プロジェクトの設定・依存パッケージの一覧
@@ -124,8 +131,8 @@ const App = () => {
 
 | HTML | JSX | 理由 |
 |------|-----|------|
-| `class="..."` | `className="..."` | `class` はJSの予約語 |
-| `for="..."` | `htmlFor="..."` | `for` はJSの予約語 |
+| `class="..."` | `className="..."` | `class` はJSで別の意味を持つ単語（予約語）なので、代わりに `className` を使う |
+| `for="..."` | `htmlFor="..."` | `for` はJSのループで使う単語（予約語）なので、代わりに `htmlFor` を使う |
 | `<br>` | `<br />` | 閉じタグが必須 |
 | `style="color: red"` | `style={{ color: "red" }}` | オブジェクトで渡す |
 
@@ -276,7 +283,8 @@ const TodoForm = () => {
   const [text, setText] = useState("");
 
   const handleSubmit = (e) => {
-    e.preventDefault();  // ページリロードを防ぐ
+    // e = イベントオブジェクト（発生したイベントの情報が入っている）
+    e.preventDefault();  // フォームの送信時にブラウザがページをリロードするデフォルト動作を止める
     console.log("入力値:", text);
     setText("");  // 入力欄をクリア
   };
@@ -461,7 +469,7 @@ const UserDetail = () => {
 
 ### CSS Modules
 
-ファイルごとにスコープが区切られるCSS。クラス名の衝突を防げる。
+ファイル名を `.module.css` にすると、そのCSS内のクラス名がファイルごとに自動で区別される。これにより「別ファイルで同じクラス名を使ってもスタイルが衝突しない」。
 
 ```css
 /* Button.module.css */

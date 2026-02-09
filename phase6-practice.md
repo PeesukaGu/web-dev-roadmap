@@ -34,7 +34,7 @@
 git init                    # 今のフォルダをGit管理する
 
 # 変更の記録
-git add .                   # 変更したファイルをステージング（記録の準備）
+git add .                   # 変更したファイルをステージング（記録の準備）。「.」は「今いるフォルダ以下の全変更」の意味
 git commit -m "メッセージ"   # 変更を記録する
 
 # 状態の確認
@@ -145,7 +145,7 @@ git pull origin main            # GitHubの変更をローカルに取り込む
 - クォート：シングル or ダブル
 - 命名規則：`camelCase` or `snake_case`
 
-ESLintとPrettierを設定しておけば、ツールが自動でスタイルを統一してくれる。
+**ESLint**（コードの問題点を自動で指摘するツール）と **Prettier**（コードのフォーマットを自動で統一するツール）を設定しておけば、手動で書き方を揃える手間がなくなる。具体的なセットアップ手順はプロジェクトごとに異なるので、メンターに確認しよう。
 
 ### 3.2 コミットメッセージ
 
@@ -163,12 +163,12 @@ ESLintとPrettierを設定しておけば、ツールが自動でスタイルを
 "ユーザー削除時に関連Todoも削除されるよう修正"
 ```
 
-**フォーマット例：**
+**フォーマット例（Conventional Commits という広く使われている慣習）：**
 ```
-feat: ユーザー検索機能を追加
-fix: ログイン時に空パスワードでエラーにならないバグを修正
-refactor: TodoListコンポーネントをリファクタリング
-docs: READMEにセットアップ手順を追加
+feat: ユーザー検索機能を追加           ← feat = 新機能
+fix: ログイン時に空パスワードでエラーにならないバグを修正  ← fix = バグ修正
+refactor: TodoListコンポーネントをリファクタリング  ← refactor = 動作は変えずにコードを整理
+docs: READMEにセットアップ手順を追加    ← docs = ドキュメントの変更
 ```
 
 ### 3.3 命名規則
@@ -200,7 +200,7 @@ const API_BASE_URL = "http://localhost:3000";
 ### 4.2 Jestの基本
 
 ```bash
-npm install jest --save-dev
+npm install jest --save-dev   # --save-dev = 開発時だけ使うパッケージとしてインストール（本番環境には含まない）
 ```
 
 ```javascript
