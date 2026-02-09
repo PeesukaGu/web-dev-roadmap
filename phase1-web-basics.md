@@ -186,6 +186,20 @@ HTMLは **タグ** で内容を囲んで書く。
 | `<textarea>` | 複数行の入力欄 |
 | `<button>` | ボタン |
 | `<label>` | 入力欄の説明。`for`でどのinputに対応するか紐づける |
+| `<select>` + `<option>` | ドロップダウン（プルダウン）メニュー |
+
+**セレクトボックス（ドロップダウン）**
+
+```html
+<label for="color">好きな色：</label>
+<select id="color">
+  <option value="red">赤</option>
+  <option value="blue">青</option>
+  <option value="green">緑</option>
+</select>
+```
+
+`<select>` でプルダウンメニューの枠を作り、`<option>` で選択肢を並べる。演習3で使うので覚えておこう。
 
 **テーブル（表）**
 
@@ -520,6 +534,14 @@ web-study/phase1/exercise1/
 ├── profile.html
 └── style.css
 ```
+
+**フォルダとファイルの作り方：**
+Phase 0で練習したように、VS Codeでフォルダを操作する。
+1. VS Codeで `web-study` フォルダを開く（「ファイル」→「フォルダーを開く」）
+2. 左サイドバーの `web-study` フォルダ名の横にあるフォルダアイコンをクリックして「phase1」フォルダを作る
+3. 同じ方法で「phase1」の中に「exercise1」フォルダを作る
+4. 「exercise1」フォルダの横にあるファイルアイコンをクリックして「profile.html」を作る
+5. 同じ方法で「style.css」を作る
 
 **確認ポイント：**
 - ブラウザで `profile.html` を開いて表示を確認。`style.css` が読み込まれていなかったら `<link>` タグの `href` パスを見直す

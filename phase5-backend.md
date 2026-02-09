@@ -72,7 +72,23 @@ npm install prisma --save-dev  # 開発用パッケージをインストール
 
 Node.jsでWebサーバーを作るためのフレームワーク。「このURLにアクセスされたら、こういうデータを返す」というルールを簡単に書ける。
 
-### 3.2 最小のサーバー
+### 3.2 `require` と `import` の違い
+
+Phase 3で `import/export`（ES Modules）を学んだが、Node.jsの世界では **`require`**（CommonJS）という別の書き方が今でも広く使われている。
+
+```javascript
+// ES Modules（Phase 3で学んだ書き方）
+import express from "express";
+
+// CommonJS（Node.jsで伝統的に使われる書き方）
+const express = require("express");
+```
+
+どちらも「他のファイルやパッケージを読み込む」という機能は同じ。このロードマップのバックエンドの例では `require` を使っているが、それは多くのNode.jsのチュートリアルやライブラリが `require` を前提にしているため。
+
+> ES ModulesをNode.jsで使うには `package.json` に `"type": "module"` を追加する必要がある。プロジェクトの方針に合わせてどちらかに統一しよう。
+
+### 3.3 最小のサーバー
 
 ```javascript
 // server.js
@@ -96,7 +112,7 @@ node server.js
 
 ブラウザで `http://localhost:3000` を開くと `{"message":"Hello, API!"}` が返ってくる。
 
-### 3.3 ルーティング
+### 3.4 ルーティング
 
 「このURLにこのメソッドでアクセスされたら、この処理をする」を定義する。
 
@@ -138,7 +154,7 @@ app.delete("/api/todos/:id", (req, res) => {
 });
 ```
 
-### 3.4 ミドルウェア
+### 3.5 ミドルウェア
 
 リクエストが来てからレスポンスを返すまでの「途中処理」。ログ出力、認証チェック、エラーハンドリングなどに使う。
 
