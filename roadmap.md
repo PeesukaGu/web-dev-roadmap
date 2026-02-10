@@ -101,6 +101,8 @@ Phase 8  ：AIを「設定して最適化する」（ルール・スキル・MCP
 
 ## Phase 1: Web基礎（4〜6週間）
 
+> 📄 **詳細ドキュメント：[phase1-web-basics.md](./phase1-web-basics.md)**
+
 **ゴール：HTML/CSSで静的ページを作れる**
 
 ### 教える内容
@@ -141,6 +143,8 @@ HTML/CSSは「書いてみたけど思った通りにならない」の連続。
 
 ## Phase 2: 開発環境構築（1〜2週間）
 
+> 📄 **詳細ドキュメント：[phase2-environment.md](./phase2-environment.md)**
+
 **ゴール：ターミナル操作に慣れ、JavaScript開発に必要な環境を整える**
 
 ### 教える内容
@@ -177,6 +181,8 @@ HTML/CSSは「書いてみたけど思った通りにならない」の連続。
 ---
 
 ## Phase 3: JavaScript基礎（6〜8週間）
+
+> 📄 **詳細ドキュメント：[phase3-javascript.md](./phase3-javascript.md)**
 
 **ゴール：ロジックを自分で書けるようになる**
 
@@ -234,6 +240,8 @@ Phase 3はつまずきが最も多いPhase。AIをデバッグパートナーと
 ---
 
 ## Phase 4: React + AIコード支援（6〜8週間）
+
+> 📄 **詳細ドキュメント：[phase4-react.md](./phase4-react.md)**
 
 **ゴール：Reactでコンポーネントベースの開発ができ、AIコード支援ツールを使える**
 
@@ -301,6 +309,8 @@ Step 3：既存コードのリファクタリングをAIに提案させる → �
 ---
 
 ## Phase 5: Node.js / バックエンド / DB + AI API（6〜8週間）
+
+> 📄 **詳細ドキュメント：[phase5-backend.md](./phase5-backend.md)**
 
 **ゴール：APIサーバーを作り、DBと連携でき、AI APIをアプリに組み込める**
 
@@ -375,6 +385,8 @@ app.post("/api/chat", async (req, res) => {
 
 ## Phase 6: 実務準備（4〜6週間）
 
+> 📄 **詳細ドキュメント：[phase6-practice.md](./phase6-practice.md)**
+
 **ゴール：チーム開発に入れる状態にし、AIを戦略的に使い分けられる**
 
 ### 教える内容
@@ -439,6 +451,8 @@ app.post("/api/chat", async (req, res) => {
 ---
 
 ## Phase 7: OJT実践（継続）
+
+> 📄 **詳細ドキュメント：[phase7-ojt.md](./phase7-ojt.md)**
 
 **ゴール：実プロジェクトでAIを活用しながら戦力になる**
 
