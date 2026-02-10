@@ -475,7 +475,7 @@ app.post("/api/chat", async (req, res) => {
 | ルール（Rules） | CLAUDE.md、.claude/rules/、ルールの階層構造、効果的なルールの書き方 |
 | スキル（Skills） | カスタムスラッシュコマンドの作成、チームで共有するスキル設計 |
 | MCP | 外部ツール連携（GitHub、DB等）、MCPサーバーの設定・運用 |
-| サブエージェント | タスク分割、並列処理、エージェント種別（Explore、Plan、Bash等） |
+| Sub Agents | タスク分割、並列処理、エージェント種別（Explore、Plan、Bash等） |
 | Agent Teams | 複数Claude Codeインスタンスの協調作業、タスクリスト共有、メールボックス通信 |
 | Hooks | イベント駆動の自動処理（lint、フォーマット、テスト自動実行） |
 | チーム運用 | 設定のGit管理、導入ステップ、ルール改善サイクル |
@@ -495,7 +495,7 @@ Phase 6までで「AIを使う側」のスキルは身についた。このPhase
 - プロジェクトに適した `CLAUDE.md` を作成できる
 - カスタムスキルを作成して実行できる
 - MCPサーバーを設定してAIの機能を拡張できる
-- サブエージェントとAgent Teamsの違いを説明できる
+- Sub AgentsとAgent Teamsの違いを説明できる
 - チームへのAIツール導入を段階的に計画できる
 
 ---
