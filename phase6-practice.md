@@ -7,7 +7,7 @@
 
 ## 目次
 
-1. [Git](#1-git)
+1. [Git](#1-git)（[Git Worktree](#15-git-worktreeワークツリー) / [AI × Worktree 並行開発](#ai--worktree並行開発の加速)）
 2. [GitHub](#2-github)
 3. [チーム開発の作法](#3-チーム開発の作法)
 4. [テスト（Jest）](#4-テストjest)
@@ -90,6 +90,183 @@ const title = "変更B";
 
 > **💡 つまずきポイント**
 > コンフリクトは初めて見ると「壊した！」と焦るが、壊れてはいない。落ち着いて「どちらの変更を残すか」を判断すればOK。慣れれば日常茶飯事。
+
+### 1.5 Git Worktree（ワークツリー）
+
+#### Worktreeとは
+
+通常、Gitリポジトリでは**1つのフォルダで1つのブランチ**しか扱えない。別のブランチで作業したい時は `git checkout` や `git switch` でブランチを切り替える必要がある。
+
+ここで問題になるのが、**切り替えるたびに作業中のファイルが全部入れ替わる**こと。例えば機能Aを開発中に「急ぎのバグ修正をしてほしい」と言われたら：
+
+```
+1. 作業中の変更を一時退避する（git stash）
+2. mainブランチに切り替える
+3. バグ修正用のブランチを作って修正する
+4. mainに戻ってマージする
+5. 元のブランチに戻る
+6. 退避した変更を復元する（git stash pop）
+```
+
+面倒すぎる。しかも stash の復元でコンフリクトが起きたりする。
+
+**Git Worktree** は、この問題を解決する。**1つのリポジトリから複数のフォルダを作り、それぞれ別のブランチで同時に作業できる**仕組み。
+
+```
+my-project/               ← メインの作業ディレクトリ（feature/add-login ブランチ）
+my-project-hotfix/         ← worktreeで追加（hotfix/fix-crash ブランチ）
+my-project-review/         ← worktreeで追加（feature/new-search ブランチ）
+```
+
+**現実世界で例えるなら：**
+- ブランチ切り替え ＝ 1つのデスクで書類を入れ替えながら作業する
+- Worktree ＝ デスクを複数用意して、それぞれ別の仕事を広げておく
+
+デスクが複数あれば、急な割り込み作業が来ても今の書類を片付ける必要がない。隣のデスクに移動するだけ。
+
+> **雑学ポイント：** `git worktree` はGit 2.5（2015年）で追加された機能だが、長い間あまり知られていなかった。AIコーディングツールが普及した2024年以降、「AI × Worktreeで並行開発」という使い方が注目されるようになり、再評価が進んでいる。
+
+#### 基本コマンド
+
+```bash
+# worktreeを追加する（新しいブランチを作成して紐づけ）
+git worktree add ../my-project-hotfix -b hotfix/fix-crash
+#                ^^^^^^^^^^^^^^^^^^^   ^^^^^^^^^^^^^^^^^^^
+#                フォルダのパス          新しいブランチ名
+
+# 既存のブランチでworktreeを追加する
+git worktree add ../my-project-review feature/new-search
+
+# worktreeの一覧を表示する
+git worktree list
+
+# 出力例：
+# /home/user/my-project               abc1234 [main]
+# /home/user/my-project-hotfix        def5678 [hotfix/fix-crash]
+# /home/user/my-project-review        ghi9012 [feature/new-search]
+
+# 不要になったworktreeを削除する
+git worktree remove ../my-project-hotfix
+```
+
+**流れをざっくり言うと：**
+```
+worktree追加 → 別フォルダで作業 → コミット＆プッシュ → worktree削除
+```
+
+#### 重要なルール
+
+- **同じブランチを複数のworktreeで同時に開くことはできない**（チェックアウト中のブランチは他で使えない）
+- worktreeで作った変更（コミット）は、元のリポジトリと**共有される**（`.git` が同じだから）
+- worktreeのフォルダを削除する時は、`rm -rf` ではなく **`git worktree remove`** を使う（Gitの管理情報が残ってしまうため）
+
+> **💡 つまずきポイント**
+> worktreeのフォルダを直接 `rm -rf` で消してしまった場合は、`git worktree prune` で管理情報をクリーンアップできる。壊れたわけではないので焦らなくてOK。
+
+#### 実践例：急なバグ修正の割り込み
+
+機能Aを開発中に「本番でバグが出た、すぐ直して」と言われた場合：
+
+**Worktree なしの場合（従来のやり方）：**
+```bash
+git stash                              # 作業中の変更を退避
+git checkout main                      # mainに切り替え
+git checkout -b hotfix/fix-crash       # 修正ブランチを作成
+# ... バグ修正 ...
+git add . && git commit -m "fix: ..."
+git push origin hotfix/fix-crash
+git checkout feature/add-login         # 元のブランチに戻る
+git stash pop                          # 退避した変更を復元
+```
+
+**Worktree ありの場合：**
+```bash
+# メインのフォルダはそのまま。別フォルダで修正を始める
+git worktree add ../my-project-hotfix -b hotfix/fix-crash main
+cd ../my-project-hotfix
+# ... バグ修正 ...
+git add . && git commit -m "fix: ..."
+git push origin hotfix/fix-crash
+cd ../my-project                       # 元のフォルダに戻る（変更はそのまま残っている）
+git worktree remove ../my-project-hotfix
+```
+
+**作業中の変更に一切触れずに済む。** stash の復元でコンフリクトが起きる心配もない。
+
+#### AI × Worktree：並行開発の加速
+
+Worktreeの真価は、**AIコーディングツールと組み合わせた並行開発**で発揮される。
+
+通常、Claude CodeなどのAIツールは1つのセッションで1つのフォルダを扱う。Worktreeで複数のフォルダを作れば、**複数のAIセッションを同時に走らせて、別々の機能を並行開発できる**。
+
+```
+ターミナル1（my-project）
+  └── Claude Code：feature/add-login を開発中
+
+ターミナル2（my-project-api）
+  └── Claude Code：feature/api-refactor を開発中
+
+ターミナル3（my-project-test）
+  └── Claude Code：test/add-coverage を開発中
+```
+
+**セットアップ手順：**
+
+```bash
+# 1. メインの作業フォルダで機能開発を始める
+cd ~/my-project
+git checkout -b feature/add-login
+
+# 2. API改修用のworktreeを追加する
+git worktree add ../my-project-api -b feature/api-refactor
+
+# 3. テスト追加用のworktreeを追加する
+git worktree add ../my-project-test -b test/add-coverage
+
+# 4. それぞれのフォルダで別のターミナルを開き、Claude Codeを起動する
+# ターミナル1: cd ~/my-project && claude
+# ターミナル2: cd ~/my-project-api && claude
+# ターミナル3: cd ~/my-project-test && claude
+```
+
+**並行開発の活用パターン：**
+
+| パターン | 内容 | 効果 |
+|---------|------|------|
+| 機能 + テスト | 1つ目のworktreeで機能を実装、2つ目でテストを書く | 実装とテストが同時に進む |
+| フロント + バック | フロントエンドとバックエンドを別worktreeで同時に開発 | 待ち時間なしで両方進む |
+| 開発 + レビュー | 自分の開発を進めながら、別worktreeでチームメイトのPRをレビュー | レビュー依頼にすぐ対応できる |
+| 本線 + 実験 | mainで安定した開発を続けつつ、別worktreeで新技術を試す | 本線を汚さず実験できる |
+
+> **💡 AI並行開発の注意点**
+> - 同じファイルを複数のworktreeで編集するとマージ時にコンフリクトが起きやすい。**worktreeごとに触るファイルを分ける**のが基本
+> - AIが使うCPUやメモリは増えるので、PCのスペックに余裕がない場合は2つ程度にとどめる
+> - 各worktreeでの作業が終わったら、こまめに `git worktree remove` で片付ける
+
+#### Worktreeの管理のコツ
+
+**フォルダの命名規則を決めておく：**
+
+```
+# プロジェクト名-用途 がわかりやすい
+my-project/             ← メイン
+my-project-hotfix/      ← 緊急修正用
+my-project-review/      ← レビュー用
+my-project-experiment/  ← 実験用
+```
+
+**不要なworktreeの確認と削除：**
+
+```bash
+# 一覧を確認
+git worktree list
+
+# 使い終わったworktreeを削除
+git worktree remove ../my-project-hotfix
+
+# フォルダを直接消してしまった場合のクリーンアップ
+git worktree prune
+```
 
 ---
 
@@ -571,6 +748,8 @@ Phase 5で作ったAPIの関数に対して、AIにテストコードの生成�
 - [ ] ブランチを作成・切り替え・マージできる
 - [ ] コンフリクトが起きた時に解消できる
 - [ ] `git log` や `git diff` で変更履歴を確認できる
+- [ ] `git worktree` で複数ブランチの同時作業ができる
+- [ ] Worktreeの追加・一覧表示・削除ができる
 
 ### GitHub
 
