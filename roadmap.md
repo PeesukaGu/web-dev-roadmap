@@ -394,7 +394,7 @@ app.post("/api/chat", async (req, res) => {
 
 | カテゴリ | 具体的な内容 |
 |----------|-------------|
-| Git | init, add, commit, push, pull, branch, merge, コンフリクト解消 |
+| Git | init, add, commit, push, pull, branch, merge, コンフリクト解消（📄 [git.md](./git.md)） |
 | GitHub | PR作成、コードレビューの受け方、Issue管理 |
 | チーム開発作法 | コーディング規約、コミットメッセージ、命名規則 |
 | テスト | Jest基礎（単体テストの考え方と書き方） |
